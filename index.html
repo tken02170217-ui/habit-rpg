@@ -80,8 +80,8 @@ main.wrap{flex:1 1 auto; min-height:0; width:100%; display:flex; flex-direction:
 .arena{position:relative; flex:1; display:flex; flex-direction:column; min-height:380px; overflow:hidden}
 .field-sky{position:absolute; inset:0}
 .field-ground{position:absolute; left:0; right:0; bottom:0; height:32%}
-.monster-zone{position:relative; flex:1; display:flex; align-items:flex-end; justify-content:center; padding-top:52px}
-.monster-img{max-height:290px; max-width:86%; object-fit:contain; filter:drop-shadow(0 18px 14px rgba(0,0,0,.35)); position:relative; z-index:2; transition:transform .15s}
+.monster-zone{position:relative; flex:1 1 auto; min-height:0; display:flex; align-items:stretch; justify-content:center; padding:52px 10px 10px}
+.monster-img{display:block; width:100%; height:100%; max-height:100%; max-width:100%; object-fit:contain; object-position:center bottom; filter:drop-shadow(0 18px 14px rgba(0,0,0,.35)); position:relative; z-index:2; transition:transform .15s}
 .monster-img.hit{animation:hitShake .45s}
 .monster-img.lunge{animation:lunge .45s}
 .monster-img.die{animation:monDie .95s ease-in forwards}
@@ -137,8 +137,8 @@ main.wrap{flex:1 1 auto; min-height:0; width:100%; display:flex; flex-direction:
 .battle-col{display:flex; flex-direction:column; min-width:0; min-height:0}
 .battle-col .field{flex:1 1 auto; min-height:0; margin-top:0}
 .battle-col .arena{min-height:0}
-.battle-col .monster-zone{padding-top:40px}
-.battle-col .monster-img{max-height:clamp(110px,24dvh,230px); max-width:94%}
+.battle-col .monster-zone{padding:34px 8px 8px; min-height:0}
+.battle-col .monster-img{width:100%; height:100%; max-width:100%; max-height:100%; object-fit:contain; object-position:center bottom}
 .battle-col .hunter-zone{width:clamp(62px,30%,110px); left:0; bottom:4px}
 .battle-col .hunter-zone img{max-height:clamp(84px,19dvh,160px)}
 .battle-col .hunter-tag{font-size:9px; padding:2px 6px; white-space:nowrap}
@@ -448,6 +448,20 @@ main.wrap{flex:1 1 auto; min-height:0; width:100%; display:flex; flex-direction:
     <input type="text" id="hmName" maxlength="30" placeholder="例：ストレッチ">
     <label class="field-lbl">紋章アイコン</label>
     <div class="emblem-pick" id="hmEmblems"></div>
+    <div id="hmOrderBox">
+      <label class="field-lbl">並び順 <span id="hmPos" style="font-weight:700"></span></label>
+      <div class="row">
+        <button class="btn ghost" id="hmUp" type="button" style="flex:1">
+          <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" aria-hidden="true"><path d="M5 14 L12 7 L19 14"/></svg>
+          上へ移動
+        </button>
+        <button class="btn ghost" id="hmDown" type="button" style="flex:1">
+          <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" aria-hidden="true"><path d="M5 10 L12 17 L19 10"/></svg>
+          下へ移動
+        </button>
+      </div>
+      <p class="sub" style="margin:6px 0 0">押すたびに1つずつ移動します。順番は保存され、次回開いたときもそのままです。</p>
+    </div>
     <div class="row" style="margin-top:20px">
       <button class="btn" id="hmSave" type="button">保存する</button>
       <button class="btn ghost" id="hmCancel" type="button">キャンセル</button>
@@ -929,9 +943,31 @@ function openHabitModal(id){
  $("habitModalTitle").textContent=h?"習慣を編集":"習慣を追加";
  $("hmName").value=h?h.name:""; editingEmblem=h?h.emblem:"star";
  $("hmDelete").style.display=h?"inline-flex":"none";
- renderEmblemPick(); $("habitModalBg").classList.add("open");
+ renderEmblemPick(); refreshOrderUI(); $("habitModalBg").classList.add("open");
  setTimeout(function(){ $("hmName").focus(); },80);
 }
+/* ---- habit ordering: up/down buttons in the edit modal. The order lives
+   in S.habits itself, which save() persists to localStorage, so the new
+   order survives reloads and applies to the quest list and records. ---- */
+function habitIndex(id){ for(var i=0;i<S.habits.length;i++) if(S.habits[i].id===id) return i; return -1; }
+function refreshOrderUI(){
+ var box=$("hmOrderBox"); if(!box) return;
+ var idx=editingId?habitIndex(editingId):-1;
+ box.style.display=idx>=0?"block":"none";
+ if(idx<0) return;
+ $("hmPos").textContent="（"+S.habits.length+"件中 "+(idx+1)+"番目）";
+ $("hmUp").disabled=idx<=0;
+ $("hmDown").disabled=idx>=S.habits.length-1;
+}
+function moveHabit(dir){
+ if(!editingId) return;
+ var idx=habitIndex(editingId); if(idx<0) return;
+ var j=idx+dir; if(j<0||j>=S.habits.length) return;
+ var tmp=S.habits[idx]; S.habits[idx]=S.habits[j]; S.habits[j]=tmp;
+ save(); render(); refreshOrderUI();
+}
+$("hmUp").onclick=function(){ moveHabit(-1); };
+$("hmDown").onclick=function(){ moveHabit(1); };
 function closeHabitModal(){ $("habitModalBg").classList.remove("open"); }
 $("hmSave").onclick=function(){
  var name=$("hmName").value.trim(); if(!name){ toast("名前を入力してね"); return; }
