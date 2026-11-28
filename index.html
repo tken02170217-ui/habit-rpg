@@ -123,6 +123,71 @@ h1,h2,h3,.mincho{font-family:"Shippori Mincho",serif}
 .evo-banner{display:none; margin:12px 0 0; background:linear-gradient(90deg,#6d5518,#a8832f,#6d5518); color:#fff7dd; border-radius:6px; padding:12px; text-align:center; font-weight:900; box-shadow:var(--shadow)}
 .evo-banner.show{display:block; animation:dmgUp .6s reverse}
 
+/* ---------- quest split: battle (left) + habits (right) ---------- */
+/* Side-by-side at every width, phone portrait included. The row is one
+   viewport tall, the habit column scrolls inside itself, and the battle
+   column never scrolls away. */
+.quest-split{display:grid; grid-template-columns:minmax(0,.92fr) minmax(0,1.08fr); gap:10px; align-items:stretch; margin-top:14px; height:calc(100vh - 172px); height:calc(100dvh - 172px); min-height:520px; max-height:800px}
+.battle-col{display:flex; flex-direction:column; min-width:0; min-height:0}
+.battle-col .field{flex:1 1 auto; min-height:0; margin-top:0}
+.battle-col .arena{min-height:0}
+.battle-col .monster-zone{padding-top:40px}
+.battle-col .monster-img{max-height:clamp(140px,30dvh,250px); max-width:94%}
+.battle-col .hunter-zone{width:clamp(62px,30%,110px); left:0; bottom:4px}
+.battle-col .hunter-zone img{max-height:clamp(84px,19dvh,160px)}
+.battle-col .hunter-tag{font-size:9px; padding:2px 6px; white-space:nowrap}
+.battle-col .quest-banner{flex-direction:column; align-items:flex-start; gap:3px; margin:8px 8px 0; padding:7px 9px}
+.battle-col .qb-name{font-size:16px; line-height:1.3}
+.battle-col .qb-count{display:flex; align-items:center; gap:7px; text-align:left; font-size:11px}
+.battle-col .stage-dots{margin-top:0}
+.battle-col .stage-dots i{width:10px; height:10px}
+.battle-col .mon-hp{margin:6px 8px 8px; padding:6px 8px}
+.battle-col .mon-hp-txt{font-size:11px; flex-wrap:wrap; gap:2px 6px}
+.battle-col .battle-log{font-size:12px; line-height:1.55; min-height:50px; max-height:104px; overflow-y:auto; padding:8px 10px}
+.battle-col .slash{width:120px; height:120px}
+.battle-col .stamp{font-size:clamp(19px,5.4vw,30px); letter-spacing:.1em; padding:6px 12px 6px 16px; max-width:96%; text-align:center}
+.battle-col .reward-pop{font-size:14px; line-height:1.45; padding:8px 10px; white-space:normal; width:max-content; max-width:96%}
+.battle-col .reward-pop .sub2{font-size:12px}
+.battle-col .dmg{font-size:24px}
+.battle-col .dmg.crit{font-size:34px}
+.battle-col .dmg.taken{font-size:19px}
+.battle-actions{display:flex; flex-direction:column; gap:6px; margin-top:8px}
+.battle-actions .btn{width:100%; min-height:40px; padding:8px 10px; font-size:13px}
+.battle-note{color:#d9c48d; font-size:11px; line-height:1.5; margin:6px 0 0}
+.habits-plate{margin:0; height:100%; min-height:0; display:flex; flex-direction:column; padding:12px 10px}
+.habits-plate h2{font-size:17px; margin-bottom:6px}
+.habits-plate .sub{font-size:12px; line-height:1.55}
+.habits-plate #habitList{flex:1 1 auto; min-height:0; overflow-y:auto; -webkit-overflow-scrolling:touch; overscroll-behavior:contain; scrollbar-width:thin; padding:1px 2px 1px 0}
+.habits-plate .hr{margin:8px 0; flex:none}
+.habits-plate #addHabitBtn{flex:none; align-self:flex-start; min-height:40px; padding:8px 14px; font-size:13px}
+.quest-split .habit{display:grid; grid-template-columns:32px minmax(0,1fr) 44px; grid-template-areas:"emblem main check" "edit main check"; column-gap:6px; row-gap:4px; align-items:center; padding:8px 6px; margin:7px 0}
+.quest-split .habit-emblem{grid-area:emblem; width:32px; height:32px; border-width:1.5px}
+.quest-split .habit-emblem svg{width:18px; height:18px}
+.quest-split .habit-main{grid-area:main}
+.quest-split .habit-name{font-size:13.5px; line-height:1.35}
+.quest-split .habit-meta{font-size:10.5px; line-height:1.5; margin-top:1px}
+.quest-split .habit .iconbtn{grid-area:edit; width:28px; height:28px; min-width:28px; min-height:28px; padding:3px; justify-self:center}
+.quest-split .habit .iconbtn svg{width:14px; height:14px}
+.quest-split .checkbtn{grid-area:check; width:44px; height:44px; min-height:44px; border-width:2.5px}
+@media(min-width:620px){
+  .quest-split{grid-template-columns:minmax(0,1.05fr) minmax(0,.95fr)}
+  .battle-col .quest-banner{flex-direction:row; align-items:center}
+  .battle-col .qb-name{font-size:19px}
+  .battle-col .qb-count{display:block; text-align:right}
+  .battle-col .stage-dots{margin-top:6px}
+  .battle-col .hunter-zone{width:118px}
+  .battle-actions{flex-direction:row; flex-wrap:wrap}
+  .battle-actions .btn{width:auto}
+  .quest-split .habit{display:flex; padding:10px}
+  .quest-split .habit-emblem{width:42px; height:42px}
+  .quest-split .habit-emblem svg{width:22px; height:22px}
+  .quest-split .habit-name{font-size:15px}
+  .quest-split .habit-meta{font-size:11.5px}
+  .quest-split .habit .iconbtn{width:auto; height:auto; min-width:44px; min-height:44px; padding:6px}
+  .quest-split .habit .iconbtn svg{width:18px; height:18px}
+  .quest-split .checkbtn{width:50px; height:50px}
+}
+
 /* ---------- habits ---------- */
 .habit{display:flex; align-items:center; gap:10px; background:var(--card); border:1.5px solid var(--line); border-radius:6px; padding:10px 10px; margin:9px 0; box-shadow:0 2px 5px rgba(90,58,20,.12)}
 .habit.done{opacity:.78; background:linear-gradient(180deg,#efe3bd,#e7d6a4)}
@@ -239,7 +304,9 @@ h1,h2,h3,.mincho{font-family:"Shippori Mincho",serif}
   <section class="tabpage active" id="tab-quest">
     <div class="evo-banner" id="evoBanner"></div>
 
-    <div class="field" id="field" style="margin-top:14px">
+   <div class="quest-split">
+    <div class="battle-col">
+    <div class="field" id="field">
      <div class="arena">
       <div class="field-sky" id="fieldSky"></div>
       <div class="field-ground" id="fieldGround"></div>
@@ -270,22 +337,24 @@ h1,h2,h3,.mincho{font-family:"Shippori Mincho",serif}
       <div class="battle-log" id="battleLog">狩場に到着した。習慣を達成すると攻撃できる。</div>
     </div>
 
-    <div class="row" style="margin-top:10px">
+    <div class="battle-actions">
       <button class="btn gold" id="potionBtn" type="button"></button>
       <button class="btn ghost" id="campBtn" type="button">
         <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M12 3 L22 20 H2 Z"/><path d="M12 12 L16 20 H8 Z"/></svg>
         キャンプで休む（HP全回復）
       </button>
     </div>
-    <p class="sub" style="color:#d9c48d">力尽きてもキャンプで休めば復活できます。日が変わるとHPが半分回復します。</p>
+    <p class="battle-note">力尽きてもキャンプで休めば復活できます。日が変わるとHPが半分回復します。</p>
+    </div>
 
-    <div class="plate">
+    <div class="plate habits-plate">
       <h2><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#7d5f27" stroke-width="2" aria-hidden="true"><path d="M6 2 H18 V22 L12 18 L6 22 Z"/><path d="M9 7 H15 M9 11 H15"/></svg>今日の習慣クエスト</h2>
       <p class="sub" id="todaySummary"></p>
       <div id="habitList"></div>
       <hr class="hr">
       <button class="btn" id="addHabitBtn" type="button">＋ 習慣を追加する</button>
     </div>
+   </div>
 
     <div class="plate">
       <h2><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#7d5f27" stroke-width="2" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 7 V12 L15.5 14"/></svg>進化の道</h2>
