@@ -966,7 +966,7 @@ Array.prototype.forEach.call(document.querySelectorAll(".navbtn"),function(b){
 });
 
 save(); render();
-setLog(S.kills===0&&S.totalHabits===0 ? "狩場に到着した。今日の習慣を達成すると、ハンターがモンスターを攻撃します。最初の相手は <b>"+monDef().name+"</b>！" : "おかえり、ハンター。現在の相手は <b>"+monDef().name+"</b>（残りHP "+curMonHp()+"）。習慣を達成して攻撃しよう。");
+setLog(S.kills===0&&S.totalHabits===0 ? "狩場に到着した。今日の習慣を達成すると、ハンターがモンスターを攻撃します。最初の相手は <b>"+monDef().name+"</b>！" : "おかえり、ハンター。<br>現在の相手は <b>"+monDef().name+"</b><br>（残りHP "+curMonHp()+"）");
 </script>
 </body>
 </html>
