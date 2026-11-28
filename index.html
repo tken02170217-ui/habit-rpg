@@ -80,9 +80,17 @@ h1,h2,h3,.mincho{font-family:"Shippori Mincho",serif}
 .field-ground{position:absolute; left:0; right:0; bottom:0; height:32%}
 .monster-zone{position:relative; flex:1; display:flex; align-items:flex-end; justify-content:center; padding-top:52px}
 .monster-img{max-height:290px; max-width:86%; object-fit:contain; filter:drop-shadow(0 18px 14px rgba(0,0,0,.35)); position:relative; z-index:2; transition:transform .15s}
-.monster-img.hit{animation:hitShake .38s}
+.monster-img.hit{animation:hitShake .45s}
 .monster-img.lunge{animation:lunge .45s}
-@keyframes hitShake{0%{transform:translateX(0)}20%{transform:translateX(14px) rotate(1.5deg)}45%{transform:translateX(-9px)}70%{transform:translateX(6px)}100%{transform:translateX(0)}}
+.monster-img.die{animation:monDie .95s ease-in forwards}
+.monster-img.spawn{animation:monSpawn .55s ease-out}
+@keyframes hitShake{0%{transform:translateX(0)}20%{transform:translateX(14px) rotate(1.5deg); filter:brightness(2.1) drop-shadow(0 0 24px rgba(255,214,90,.95))}45%{transform:translateX(-9px)}70%{transform:translateX(6px)}100%{transform:translateX(0)}}
+@keyframes monDie{0%{transform:translateY(0) rotate(0); opacity:1}25%{transform:translateY(4px) rotate(-3deg); opacity:1}100%{transform:translateY(52px) rotate(-11deg) scale(.93); opacity:0}}
+@keyframes monSpawn{0%{opacity:0; transform:translateY(24px) scale(.93)}100%{opacity:1; transform:translateY(0) scale(1)}}
+.reward-pop{position:absolute; z-index:7; top:4px; left:50%; transform:translateX(-50%) scale(.75); background:linear-gradient(180deg,#3a2513,#241608); border:2px solid var(--brass2); color:#ffd968; font-weight:900; font-size:19px; padding:10px 22px; border-radius:8px; box-shadow:0 6px 18px rgba(0,0,0,.5); opacity:0; pointer-events:none; text-align:center; white-space:nowrap}
+.reward-pop .sub2{font-size:13px; color:#f4e8c9; margin-top:3px}
+.reward-pop.show{animation:rewardIn .35s cubic-bezier(.2,1.6,.4,1) forwards}
+@keyframes rewardIn{to{opacity:1; transform:translateX(-50%) scale(1)}}
 @keyframes lunge{0%{transform:scale(1)}40%{transform:scale(1.09) translateY(8px)}100%{transform:scale(1)}}
 .ground-shadow{position:absolute; bottom:16px; left:50%; transform:translateX(-50%); width:62%; height:26px; background:radial-gradient(ellipse at center, rgba(0,0,0,.42), transparent 68%); z-index:1}
 .hunter-zone{position:absolute; left:2px; bottom:6px; z-index:3; width:118px; text-align:center}
@@ -247,6 +255,7 @@ h1,h2,h3,.mincho{font-family:"Shippori Mincho",serif}
         <img class="monster-img" id="monsterImg" src="" alt="">
         <svg class="slash" id="slashFx" viewBox="0 0 100 100" aria-hidden="true"><path d="M8 88 Q50 40 94 8" stroke="#fff" stroke-width="5" fill="none" stroke-linecap="round"/><path d="M20 96 Q55 55 88 26" stroke="#ffd23e" stroke-width="3" fill="none" stroke-linecap="round"/></svg>
         <div class="stamp" id="stamp">討伐完了</div>
+        <div class="reward-pop" id="rewardPop"></div>
         <div class="dmg-layer" id="dmgLayer"></div>
       </div>
       <div class="hunter-zone" id="hunterZone">
@@ -466,7 +475,8 @@ var EMBLEMS={
  drop:'<svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 3 C12 3 6 10 6 14 A6 6 0 0 0 18 14 C18 10 12 3 12 3Z"/></svg>',
  star:'<svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 3 L14.5 9.5 L21 10 L16 14 L17.5 20.5 L12 17 L6.5 20.5 L8 14 L3 10 L9.5 9.5 Z"/></svg>',
  heart:'<svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 20.5 C5 16 3 12 3 8.8 A4.6 4.6 0 0 1 12 6 A4.6 4.6 0 0 1 21 8.8 C21 12 19 16 12 20.5Z"/></svg>',
- burger:'<svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 10 C4 6.2 7.6 3.8 12 3.8 C16.4 3.8 20 6.2 20 10 Z"/><path d="M3.5 13.2 C5.5 11.8 7.5 13.6 9.5 12.4 C11.5 11.2 13 13.6 15 12.4 C17 11.2 18.5 13.4 20.5 12.6"/><path d="M4.5 16.2 H19.5"/><path d="M4 19.2 C4 20.6 20 20.6 20 19.2 L19.6 17.4 H4.4 Z"/></svg>'
+ burger:'<svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 10 C4 6.2 7.6 3.8 12 3.8 C16.4 3.8 20 6.2 20 10 Z"/><path d="M3.5 13.2 C5.5 11.8 7.5 13.6 9.5 12.4 C11.5 11.2 13 13.6 15 12.4 C17 11.2 18.5 13.4 20.5 12.6"/><path d="M4.5 16.2 H19.5"/><path d="M4 19.2 C4 20.6 20 20.6 20 19.2 L19.6 17.4 H4.4 Z"/></svg>',
+ news:'<svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 5 H17 V19 A1.5 1.5 0 0 0 20 17.5 V8.5"/><path d="M4 5 V19 A1.5 1.5 0 0 0 5.5 20.5 H17"/><path d="M7 8.5 H14 M7 12 H14"/><rect x="7" y="14.8" width="3.4" height="3"/><path d="M12.2 15.6 H14 M12.2 17.6 H14"/></svg>'
 };
 var EMBLEM_KEYS=Object.keys(EMBLEMS);
 
@@ -481,7 +491,8 @@ function defaultState(){
    {id:"h3",name:"祈り",emblem:"pray"},
    {id:"h4",name:"24時に寝る",emblem:"moon"},
    {id:"h5",name:"7時に起きる",emblem:"sun"},
-   {id:"h6",name:"帰りにマックに寄る",emblem:"burger"}
+   {id:"h6",name:"帰りにマックに寄る",emblem:"burger"},
+   {id:"h7",name:"聖教新聞を読む",emblem:"news"}
   ],
   doneDate:todayStr(), doneToday:[],
   history:{}, habitCounts:{}, studyDays:{},
@@ -497,11 +508,14 @@ function defaultState(){
 var S;
 try{ S=JSON.parse(localStorage.getItem(KEY))||defaultState(); }catch(e){ S=defaultState(); }
 if(!S.habits) S=defaultState();
-/* migration: add "帰りにマックに寄る" for hunters who already started,
-   and turn "勉強・読書" into the repeatable 15-minutes-per-push habit */
+/* migration: add "帰りにマックに寄る" and "聖教新聞を読む" for hunters who
+   already started (no duplicates), and turn "勉強・読書" into the repeatable
+   15-minutes-per-push habit */
 (function(){
  var has=false; S.habits.forEach(function(h){ if(h.id==="h6"||h.name==="帰りにマックに寄る") has=true; });
  if(!has){ S.habits.push({id:"h6",name:"帰りにマックに寄る",emblem:"burger"}); }
+ var hasNews=false; S.habits.forEach(function(h){ if(h.id==="h7"||h.name==="聖教新聞を読む") hasNews=true; });
+ if(!hasNews){ S.habits.push({id:"h7",name:"聖教新聞を読む",emblem:"news"}); }
  if(!S.studyDays) S.studyDays={};
  S.habits.forEach(function(h){ if(h.id==="h1"||h.name==="勉強・読書"){ h.repeat=true; h.minutes=15; } });
  var sh=null; S.habits.forEach(function(h){ if(h.repeat) sh=h; });
@@ -756,16 +770,20 @@ function attack(h){
  busy=true;
  var m=monDef();
  var hz=$("hunterZone"); hz.classList.remove("attack"); void hz.offsetWidth; hz.classList.add("attack");
- var mi=$("monsterImg"); mi.classList.remove("hit"); void mi.offsetWidth;
+ var mi=$("monsterImg"); mi.classList.remove("hit","lunge","die","spawn"); void mi.offsetWidth;
  var sl=$("slashFx"); sl.classList.remove("show"); void sl.offsetWidth; sl.classList.add("show");
  var crit=Math.random()*100<critRate();
  var dmg=Math.max(1,Math.round(atk()*(0.85+Math.random()*0.4)*(crit?1.8:1)));
+ var killed=(curMonHp()-dmg<=0);
+ /* the blow lands: monster flashes and shakes, damage number floats up,
+    and the HP bar drains with its CSS transition */
  setTimeout(function(){
    mi.classList.add("hit");
    dmgNum(dmg+(crit?" かいしん！":""), crit?"crit":"", 46+Math.random()*14, 26+Math.random()*10);
-   S.monHp=curMonHp()-dmg;
-   if(S.monHp<=0){ killMonster(m,h); return; }
-   /* counterattack */
+   S.monHp=Math.max(0,curMonHp()-dmg);
+   save(); render();
+   if(killed){ setTimeout(function(){ killMonster(m,h); },700); return; }
+   /* counterattack, after the hit has had time to read */
    var taken=Math.max(1,Math.round((m.atk-def()*0.6)*(0.8+Math.random()*0.5)));
    setTimeout(function(){
      mi.classList.remove("hit"); mi.classList.add("lunge");
@@ -774,10 +792,10 @@ function attack(h){
      setLog("「"+esc(h.name)+"」達成！ <b>"+m.name+"</b>に <b>"+dmg+"ダメージ</b>"+(crit?"（かいしんの一撃！）":"")+"を与えた。反撃で <b>"+taken+"ダメージ</b>を受けた。"+studyNote(h));
      pushHunt(h.name+"を達成し、"+m.name+"に"+dmg+"ダメージ（残りHP "+S.monHp+"）"+(h.repeat?"／勉強15分×"+studyPushesToday()+"プッシュ":""));
      if(S.hp<=0){ setLog("力尽きてしまった…。キャンプで休むとHPが全回復します。"); pushHunt("力尽きた。キャンプで休んで復活した方がよさそうだ。"); toast("力尽きた…キャンプで休もう"); }
-     setTimeout(function(){ mi.classList.remove("lunge"); busy=false; save(); checkAch(); save(); render(); },420);
-   },480);
-   save(); render();
- },260);
+     save(); render();
+     setTimeout(function(){ mi.classList.remove("lunge"); busy=false; save(); checkAch(); save(); render(); },620);
+   },720);
+ },320);
 }
 function killMonster(m,h){
  S.kills++; if(m.boss) S.bossKills++;
@@ -789,11 +807,17 @@ function killMonster(m,h){
  var leveled=false;
  while(S.exp>=expNext()){ S.exp-=expNext(); S.lv++; leveled=true; }
  S.hp=Math.min(maxHp(), S.hp+(leveled?Math.ceil(maxHp()*0.3):0));
- var stp=$("stamp"); stp.classList.remove("show"); void stp.offsetWidth; stp.classList.add("show");
+ /* work out where the hunt goes next, but do NOT move there yet:
+    the kill moment and the rewards stay on screen first */
  var clearedStage=false, clearedGame=false;
- if(S.slot<5){ S.slot++; } else if(S.stage<10){ S.stage++; S.slot=1; clearedStage=true; } else { S.stage=1; S.slot=1; S.cycle++; clearedGame=true; }
- S.monHp=null;
- setLog("「"+esc(h.name)+"」達成の一撃で <b>"+m.name+"を討伐！</b> <b>+"+m.rupii+"ルピ</b> ／ <b>+"+m.exp+" EXP</b> を手に入れた。"+(clearedStage?" ステージクリア！次の狩場へ進んだ。":"")+(clearedGame?" 魔王を倒し、"+S.cycle+"周目に突入！敵がさらに強くなった。":"")+studyNote(h));
+ var nStage=S.stage, nSlot=S.slot, nCycle=S.cycle;
+ if(nSlot<5){ nSlot++; } else if(nStage<10){ nStage++; nSlot=1; clearedStage=true; } else { nStage=1; nSlot=1; nCycle++; clearedGame=true; }
+ var mi=$("monsterImg"); mi.classList.remove("hit","lunge"); void mi.offsetWidth; mi.classList.add("die");
+ var stp=$("stamp"); stp.classList.remove("show"); void stp.offsetWidth; stp.classList.add("show");
+ var rp=$("rewardPop");
+ rp.innerHTML="討伐報酬　+"+fmt(m.rupii)+" ルピ ／ +"+m.exp+" EXP"+(leveled?'<div class="sub2">レベルアップ！ Lv.'+S.lv+(evoIdx()>oldEvo?" ／ ハンターが進化した！":"")+"</div>":"");
+ rp.classList.remove("show"); void rp.offsetWidth; rp.classList.add("show");
+ setLog("「"+esc(h.name)+"」達成の一撃で <b>"+m.name+"を討伐！</b> <b>+"+m.rupii+"ルピ</b> ／ <b>+"+m.exp+" EXP</b> を手に入れた。"+(clearedStage?" ステージクリア！次の狩場へ進んだ。":"")+(clearedGame?" 魔王を倒し、"+nCycle+"周目に突入！敵がさらに強くなった。":"")+studyNote(h));
  pushHunt(m.name+"を討伐（+"+m.rupii+"ルピ／+"+m.exp+" EXP）"+(h.repeat?"／勉強15分×"+studyPushesToday()+"プッシュ":""));
  toast(m.name+" 討伐完了！ +"+m.rupii+"ルピ");
  if(leveled){
@@ -801,8 +825,16 @@ function killMonster(m,h){
    if(evoIdx()>oldEvo){ var e=EVOS[evoIdx()]; $("evoBanner").textContent="進化！ "+e.title+" になりました ― "+e.desc; $("evoBanner").classList.add("show"); pushHunt("ハンターが進化した："+e.title); toast("進化！ "+e.title); }
    else toast("レベルアップ！ Lv."+S.lv);
  }
- setTimeout(function(){ stp.classList.remove("show"); busy=false; save(); checkAch(); save(); render(); },950);
  save(); render();
+ /* hold the fallen monster, the 討伐完了 stamp and the rewards on screen
+    for a good while; only then does the next monster walk in */
+ setTimeout(function(){
+   stp.classList.remove("show"); rp.classList.remove("show");
+   S.stage=nStage; S.slot=nSlot; S.cycle=nCycle; S.monHp=null;
+   busy=false; save(); checkAch(); save(); render();
+   var mi2=$("monsterImg"); mi2.classList.remove("die"); mi2.classList.add("spawn");
+   setTimeout(function(){ mi2.classList.remove("spawn"); },600);
+ },2500);
 }
 function usePotion(){
  if(S.potions<=0||busy) return; var mh=maxHp(); if(S.hp>=mh) return;
