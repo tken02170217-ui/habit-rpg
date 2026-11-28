@@ -37,11 +37,13 @@ body{margin:0; font-family:"Zen Kaku Gothic New",sans-serif; color:var(--ink);
     radial-gradient(1200px 500px at 50% -80px, #7a5a33 0%, transparent 60%),
     repeating-linear-gradient(93deg, #3a2513 0 46px, #402a16 46px 92px),
     #38240f;
-  min-height:100vh; padding-bottom:96px;}
+  height:100vh; height:100dvh; display:flex; flex-direction:column; overflow:hidden;}
 button,[role="button"],select,input,textarea{font-family:inherit}
 button{min-height:44px}
 h1,h2,h3,.mincho{font-family:"Shippori Mincho",serif}
 .wrap{max-width:760px; margin:0 auto; padding:0 12px}
+main.wrap{flex:1 1 auto; min-height:0; width:100%; display:flex; flex-direction:column; padding-bottom:calc(70px + env(safe-area-inset-bottom))}
+.topbar{flex:none}
 
 /* ---------- quest plate panels ---------- */
 .plate{position:relative; background:linear-gradient(180deg,var(--parch) 0%,var(--parch2) 100%);
@@ -124,15 +126,19 @@ h1,h2,h3,.mincho{font-family:"Shippori Mincho",serif}
 .evo-banner.show{display:block; animation:dmgUp .6s reverse}
 
 /* ---------- quest split: battle (left) + habits (right) ---------- */
-/* Side-by-side at every width, phone portrait included. The row is one
-   viewport tall, the habit column scrolls inside itself, and the battle
-   column never scrolls away. */
-.quest-split{display:grid; grid-template-columns:minmax(0,.92fr) minmax(0,1.08fr); gap:10px; align-items:stretch; margin-top:14px; height:calc(100vh - 172px); height:calc(100dvh - 172px); min-height:520px; max-height:800px}
+/* Side-by-side at every width, phone portrait included. The split fills
+   the space between the top bar and the bottom nav exactly: the page
+   itself never scrolls, the habit column never scrolls either, and all
+   habit rows share the column height so every habit stays visible. */
+.tabpage.active{flex:1 1 auto; min-height:0; overflow-y:auto}
+#tab-quest.active{display:flex; flex-direction:column; overflow:hidden}
+#tab-quest .evo-banner{flex:none}
+.quest-split{display:grid; grid-template-columns:minmax(0,.92fr) minmax(0,1.08fr); gap:10px; align-items:stretch; margin-top:12px; flex:1 1 auto; min-height:0}
 .battle-col{display:flex; flex-direction:column; min-width:0; min-height:0}
 .battle-col .field{flex:1 1 auto; min-height:0; margin-top:0}
 .battle-col .arena{min-height:0}
 .battle-col .monster-zone{padding-top:40px}
-.battle-col .monster-img{max-height:clamp(140px,30dvh,250px); max-width:94%}
+.battle-col .monster-img{max-height:clamp(110px,24dvh,230px); max-width:94%}
 .battle-col .hunter-zone{width:clamp(62px,30%,110px); left:0; bottom:4px}
 .battle-col .hunter-zone img{max-height:clamp(84px,19dvh,160px)}
 .battle-col .hunter-tag{font-size:9px; padding:2px 6px; white-space:nowrap}
@@ -143,7 +149,7 @@ h1,h2,h3,.mincho{font-family:"Shippori Mincho",serif}
 .battle-col .stage-dots i{width:10px; height:10px}
 .battle-col .mon-hp{margin:6px 8px 8px; padding:6px 8px}
 .battle-col .mon-hp-txt{font-size:11px; flex-wrap:wrap; gap:2px 6px}
-.battle-col .battle-log{font-size:12px; line-height:1.55; min-height:50px; max-height:104px; overflow-y:auto; padding:8px 10px}
+.battle-col .battle-log{font-size:12px; line-height:1.55; min-height:50px; max-height:88px; overflow-y:auto; padding:8px 10px}
 .battle-col .slash{width:120px; height:120px}
 .battle-col .stamp{font-size:clamp(19px,5.4vw,30px); letter-spacing:.1em; padding:6px 12px 6px 16px; max-width:96%; text-align:center}
 .battle-col .reward-pop{font-size:14px; line-height:1.45; padding:8px 10px; white-space:normal; width:max-content; max-width:96%}
@@ -154,21 +160,21 @@ h1,h2,h3,.mincho{font-family:"Shippori Mincho",serif}
 .battle-actions{display:flex; flex-direction:column; gap:6px; margin-top:8px}
 .battle-actions .btn{width:100%; min-height:40px; padding:8px 10px; font-size:13px}
 .battle-note{color:#d9c48d; font-size:11px; line-height:1.5; margin:6px 0 0}
-.habits-plate{margin:0; height:100%; min-height:0; display:flex; flex-direction:column; padding:12px 10px}
-.habits-plate h2{font-size:17px; margin-bottom:6px}
-.habits-plate .sub{font-size:12px; line-height:1.55}
-.habits-plate #habitList{flex:1 1 auto; min-height:0; overflow-y:auto; -webkit-overflow-scrolling:touch; overscroll-behavior:contain; scrollbar-width:thin; padding:1px 2px 1px 0}
-.habits-plate .hr{margin:8px 0; flex:none}
-.habits-plate #addHabitBtn{flex:none; align-self:flex-start; min-height:40px; padding:8px 14px; font-size:13px}
-.quest-split .habit{display:grid; grid-template-columns:32px minmax(0,1fr) 44px; grid-template-areas:"emblem main check" "edit main check"; column-gap:6px; row-gap:4px; align-items:center; padding:8px 6px; margin:7px 0}
-.quest-split .habit-emblem{grid-area:emblem; width:32px; height:32px; border-width:1.5px}
-.quest-split .habit-emblem svg{width:18px; height:18px}
+.habits-plate{margin:0; height:100%; min-height:0; display:flex; flex-direction:column; padding:10px 10px}
+.habits-plate h2{font-size:16px; margin-bottom:4px}
+.habits-plate .sub{font-size:11.5px; line-height:1.45}
+.habits-plate #habitList{flex:1 1 auto; min-height:0; overflow:visible; display:flex; flex-direction:column; padding:0}
+.habits-plate .hr{margin:6px 0; flex:none}
+.habits-plate #addHabitBtn{flex:none; align-self:flex-start; min-height:36px; padding:6px 12px; font-size:12.5px}
+.quest-split .habit{display:grid; grid-template-columns:28px minmax(0,1fr) 38px; grid-template-areas:"emblem main check" "edit main check"; column-gap:6px; row-gap:2px; align-items:center; padding:4px 6px; margin:3px 0; flex:1 1 0; min-height:0}
+.quest-split .habit-emblem{grid-area:emblem; width:28px; height:28px; border-width:1.5px}
+.quest-split .habit-emblem svg{width:16px; height:16px}
 .quest-split .habit-main{grid-area:main}
-.quest-split .habit-name{font-size:13.5px; line-height:1.35}
-.quest-split .habit-meta{font-size:10.5px; line-height:1.5; margin-top:1px}
-.quest-split .habit .iconbtn{grid-area:edit; width:28px; height:28px; min-width:28px; min-height:28px; padding:3px; justify-self:center}
-.quest-split .habit .iconbtn svg{width:14px; height:14px}
-.quest-split .checkbtn{grid-area:check; width:44px; height:44px; min-height:44px; border-width:2.5px}
+.quest-split .habit-name{font-size:13px; line-height:1.3}
+.quest-split .habit-meta{font-size:10px; line-height:1.4; margin-top:1px}
+.quest-split .habit .iconbtn{grid-area:edit; width:26px; height:26px; min-width:26px; min-height:26px; padding:3px; justify-self:center}
+.quest-split .habit .iconbtn svg{width:13px; height:13px}
+.quest-split .checkbtn{grid-area:check; width:38px; height:38px; min-height:38px; border-width:2.5px}
 @media(min-width:620px){
   .quest-split{grid-template-columns:minmax(0,1.05fr) minmax(0,.95fr)}
   .battle-col .quest-banner{flex-direction:row; align-items:center}
@@ -178,14 +184,14 @@ h1,h2,h3,.mincho{font-family:"Shippori Mincho",serif}
   .battle-col .hunter-zone{width:118px}
   .battle-actions{flex-direction:row; flex-wrap:wrap}
   .battle-actions .btn{width:auto}
-  .quest-split .habit{display:flex; padding:10px}
-  .quest-split .habit-emblem{width:42px; height:42px}
-  .quest-split .habit-emblem svg{width:22px; height:22px}
+  .quest-split .habit{display:flex; padding:5px 10px}
+  .quest-split .habit-emblem{width:38px; height:38px}
+  .quest-split .habit-emblem svg{width:20px; height:20px}
   .quest-split .habit-name{font-size:15px}
   .quest-split .habit-meta{font-size:11.5px}
   .quest-split .habit .iconbtn{width:auto; height:auto; min-width:44px; min-height:44px; padding:6px}
   .quest-split .habit .iconbtn svg{width:18px; height:18px}
-  .quest-split .checkbtn{width:50px; height:50px}
+  .quest-split .checkbtn{width:44px; height:44px}
 }
 
 /* ---------- habits ---------- */
@@ -356,10 +362,6 @@ h1,h2,h3,.mincho{font-family:"Shippori Mincho",serif}
     </div>
    </div>
 
-    <div class="plate">
-      <h2><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#7d5f27" stroke-width="2" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 7 V12 L15.5 14"/></svg>進化の道</h2>
-      <div id="evoRoad"></div>
-    </div>
   </section>
 
   <!-- ================= SHOP ================= -->
@@ -636,7 +638,7 @@ function studyPushesOn(ds){ return (S.studyDays && S.studyDays[ds]) || 0; }
 function studyPushesToday(){ return studyPushesOn(todayStr()); }
 function studyTotalPushes(){ var sh=studyHabit(); return sh ? (S.habitCounts[sh.id]||0) : 0; }
 function fmtStudy(min){ if(min>=60){ var hh=Math.floor(min/60), mm=min%60; return hh+"時間"+(mm?mm+"分":""); } return min+"分"; }
-function studyNote(h){ if(!h||!h.repeat) return ""; var p=studyPushesToday(); return " 今日の勉強は <b>"+p+"プッシュ ＝ "+(p*15)+"分</b>。"; }
+function studyNote(h){ return ""; }
 function esc(s){ return String(s).replace(/[&<>"']/g,function(c){ return {"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]; }); }
 function fmt(n){ return n.toLocaleString("ja-JP"); }
 function nowTime(){ var d=new Date(); return (d.getMonth()+1)+"/"+d.getDate()+" "+String(d.getHours()).padStart(2,"0")+":"+String(d.getMinutes()).padStart(2,"0"); }
@@ -675,7 +677,7 @@ function render(){
  var dots=""; for(var i=1;i<=5;i++){ dots+='<i class="'+(i<S.slot?"done":i===S.slot?"now":"")+'"></i>'; } $("stageDots").innerHTML=dots;
  $("potionBtn").innerHTML='<svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M10 2 H14 M11 2 V7 L6 18 A2.5 2.5 0 0 0 8.4 22 H15.6 A2.5 2.5 0 0 0 18 18 L13 7 V2"/><path d="M8 14 H16"/></svg>回復薬を使う（残り'+S.potions+'）';
  $("potionBtn").disabled=S.potions<=0||S.hp>=mh;
- renderHabits(); renderEvoRoad(); renderShop(); renderRecords();
+ renderHabits(); renderShop(); renderRecords();
 }
 function renderHabits(){
  var list=$("habitList"); list.innerHTML="";
@@ -684,14 +686,7 @@ function renderHabits(){
    var pushes=isRep?studyPushesToday():0;
    var done=!isRep && S.doneToday.indexOf(h.id)>=0;
    var row=document.createElement("div"); row.className="habit"+(done?" done":"")+(isRep&&pushes>0?" pushed":"");
-   var meta;
-   if(isRep){
-     meta=pushes>0
-       ? "今日 "+pushes+"プッシュ ＝ "+(pushes*15)+"分勉強 ／ 累計 "+(S.habitCounts[h.id]||0)+"プッシュ（"+fmtStudy((S.habitCounts[h.id]||0)*15)+"）／ まだまだ押せる！"
-       : "1プッシュ＝勉強15分。勉強したら押して攻撃！同じ日に何回でもOK";
-   } else {
-     meta="累計 "+(S.habitCounts[h.id]||0)+" 回達成"+(done?" ／ 今日は達成済み":" ／ 達成で攻撃！");
-   }
+   var meta="累計 "+(S.habitCounts[h.id]||0)+" 回達成";
    row.innerHTML='<div class="habit-emblem">'+(EMBLEMS[h.emblem]||EMBLEMS.star)+'</div>'+
      '<div class="habit-main"><div class="habit-name"></div><div class="habit-meta">'+meta+'</div></div>';
    row.querySelector(".habit-name").textContent=h.name;
@@ -710,17 +705,7 @@ function renderHabits(){
    row.appendChild(edit); row.appendChild(chk); list.appendChild(row);
  });
  var doneN=S.doneToday.length;
- var sumTxt="今日は "+doneN+" / "+S.habits.length+" 件達成。";
- if(studyHabit()){ var sp=studyPushesToday(); sumTxt+=" 勉強は今日 "+sp+"プッシュ ＝ "+(sp*15)+"分。"; }
- sumTxt+=" 習慣を達成すると、その一撃がモンスターに届きます。";
- $("todaySummary").textContent=sumTxt;
-}
-function renderEvoRoad(){
- var cur=evoIdx(), html="";
- EVOS.forEach(function(e,i){
-   html+='<div class="kv"><span>'+(i+1)+'. Lv.'+e.lv+'〜 '+e.title+'</span><b>'+(i===cur?"現在":i<cur?"到達済み":"未到達")+'</b></div>';
- });
- $("evoRoad").innerHTML=html+'<p class="sub" style="margin-top:8px">次の進化まで：'+(cur<4?("Lv."+EVOS[cur+1].lv+"で「"+EVOS[cur+1].title+"」"):"最終進化に到達しています")+'</p>';
+ $("todaySummary").textContent="今日は "+doneN+" / "+S.habits.length+" 件達成。";
 }
 function statText(it){ var p=[]; if(it.atk)p.push("攻撃+"+it.atk); if(it.def)p.push("防御+"+it.def); if(it.hp)p.push("最大HP+"+it.hp); if(it.crit)p.push("会心+"+it.crit+"%"); return p.join(" ／ ")||(it.desc||""); }
 function catIcon(cat,color){
@@ -785,7 +770,7 @@ function renderRecords(){
  /* per habit */
  $("habitRecords").innerHTML=S.habits.map(function(h){
    if(h.repeat){ var tp=studyPushesToday(), tot=S.habitCounts[h.id]||0; return '<div class="kv"><span>'+esc(h.name)+'（15分×プッシュ）</span><b>今日 '+tp+'プッシュ ＝ '+(tp*15)+'分 ／ 累計 '+fmt(tot)+'プッシュ（'+fmtStudy(tot*15)+'）</b></div>'; }
-   return '<div class="kv"><span>'+esc(h.name)+'</span><b>累計 '+(S.habitCounts[h.id]||0)+' 回'+(S.doneToday.indexOf(h.id)>=0?' ／ 今日達成済み':'')+'</b></div>';
+   return '<div class="kv"><span>'+esc(h.name)+'</span><b>累計 '+(S.habitCounts[h.id]||0)+' 回</b></div>';
  }).join("")+(function(){
    var s7='<h3 style="margin:14px 0 4px;color:var(--leather)">勉強時間（最近7日間）</h3>';
    var wd=["日","月","火","水","木","金","土"];
