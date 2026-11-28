@@ -65,15 +65,15 @@ main.wrap{flex:1 1 auto; min-height:0; width:100%; display:flex; flex-direction:
 .crest{width:42px; height:42px; flex:none; border-radius:50%; overflow:hidden; border:2px solid var(--brass2); background:#e9dcba}
 .crest img{width:100%; height:100%; object-fit:cover}
 .tb-main{flex:1; min-width:0}
-.tb-name{font-weight:900; font-size:14px; white-space:nowrap; overflow:hidden; text-overflow:ellipsis}
-.tb-name .lv{color:var(--brass2)}
+.tb-name{font-weight:900; font-size:15.5px; letter-spacing:.02em; color:#fff8e1; text-shadow:0 1px 3px rgba(0,0,0,.9),0 0 2px rgba(0,0,0,.9); white-space:nowrap; overflow:hidden; text-overflow:ellipsis}
+.tb-name .lv{color:#ffd968; text-shadow:0 1px 3px rgba(0,0,0,.9)}
 .bar{height:12px; background:#191007; border:1px solid var(--brass3); border-radius:2px; overflow:hidden; position:relative; margin-top:3px}
 .bar>i{display:block; height:100%; transition:width .5s ease}
 .bar.hp>i{background:repeating-linear-gradient(90deg,var(--hp) 0 14px, var(--hp2) 14px 16px)}
 .bar.exp{height:8px}
 .bar.exp>i{background:var(--exp)}
-.bar-txt{font-size:11px; color:#d9c48d; margin-top:2px; display:flex; justify-content:space-between; gap:8px}
-.rupii{display:flex; align-items:center; gap:6px; background:#191007; border:1px solid var(--brass); color:#ffd968; font-weight:900; padding:8px 12px; border-radius:999px; font-size:15px; white-space:nowrap}
+.bar-txt{font-size:11.5px; font-weight:700; color:#ffe9a8; text-shadow:0 1px 2px rgba(0,0,0,.85); margin-top:2px; display:flex; justify-content:space-between; gap:8px}
+.rupii{display:flex; align-items:center; gap:6px; background:#191007; border:1.5px solid var(--brass2); color:#ffd968; font-weight:900; padding:8px 12px; border-radius:999px; font-size:15px; white-space:nowrap; text-shadow:0 1px 2px rgba(0,0,0,.75); box-shadow:0 2px 6px rgba(0,0,0,.45)}
 
 /* ---------- battlefield ---------- */
 .field{position:relative; border-radius:8px; overflow:hidden; border:3px solid var(--leather3); box-shadow:var(--shadow); display:flex; flex-direction:column; transition:background 1s}
@@ -157,24 +157,27 @@ main.wrap{flex:1 1 auto; min-height:0; width:100%; display:flex; flex-direction:
 .battle-col .dmg{font-size:24px}
 .battle-col .dmg.crit{font-size:34px}
 .battle-col .dmg.taken{font-size:19px}
-.battle-actions{display:flex; flex-direction:column; gap:6px; margin-top:8px}
-.battle-actions .btn{width:100%; min-height:40px; padding:8px 10px; font-size:13px}
-.battle-note{color:#d9c48d; font-size:11px; line-height:1.5; margin:6px 0 0}
+.battle-actions{display:flex; flex-direction:column; gap:6px; margin-top:8px; flex:none}
+.battle-actions .btn{width:100%; height:44px; min-height:44px; padding:6px; font-size:12px; letter-spacing:0; white-space:nowrap; overflow:hidden; text-overflow:ellipsis}
+.battle-actions .btn svg{flex:none}
+.battle-note{color:#e8d5a5; font-size:11px; line-height:1.5; margin:6px 0 0; flex:none; text-shadow:0 1px 2px rgba(0,0,0,.6)}
 .habits-plate{margin:0; height:100%; min-height:0; display:flex; flex-direction:column; padding:10px 10px}
 .habits-plate h2{font-size:16px; margin-bottom:4px}
 .habits-plate .sub{font-size:11.5px; line-height:1.45}
-.habits-plate #habitList{flex:1 1 auto; min-height:0; overflow:visible; display:flex; flex-direction:column; padding:0}
+.habits-plate #habitList{flex:1 1 auto; min-height:0; overflow:hidden; display:flex; flex-direction:column; padding:0; --hs:1}
 .habits-plate .hr{margin:6px 0; flex:none}
 .habits-plate #addHabitBtn{flex:none; align-self:flex-start; min-height:36px; padding:6px 12px; font-size:12.5px}
-.quest-split .habit{display:grid; grid-template-columns:28px minmax(0,1fr) 38px; grid-template-areas:"emblem main check" "edit main check"; column-gap:6px; row-gap:2px; align-items:center; padding:4px 6px; margin:3px 0; flex:1 1 0; min-height:0}
-.quest-split .habit-emblem{grid-area:emblem; width:28px; height:28px; border-width:1.5px}
-.quest-split .habit-emblem svg{width:16px; height:16px}
-.quest-split .habit-main{grid-area:main}
-.quest-split .habit-name{font-size:13px; line-height:1.3}
-.quest-split .habit-meta{font-size:10px; line-height:1.4; margin-top:1px}
-.quest-split .habit .iconbtn{grid-area:edit; width:26px; height:26px; min-width:26px; min-height:26px; padding:3px; justify-self:center}
-.quest-split .habit .iconbtn svg{width:13px; height:13px}
-.quest-split .checkbtn{grid-area:check; width:38px; height:38px; min-height:38px; border-width:2.5px}
+.quest-split .habit{display:grid; grid-template-columns:calc(28px*var(--hs)) minmax(0,1fr) calc(38px*var(--hs)); grid-template-areas:"emblem main check" "edit main check"; column-gap:6px; row-gap:calc(2px*var(--hs)); align-items:center; padding:calc(4px*var(--hs)) 6px; margin:calc(3px*var(--hs)) 0; flex:1 1 0; min-height:0; overflow:hidden}
+.quest-split .habit-emblem{grid-area:emblem; width:calc(28px*var(--hs)); height:calc(28px*var(--hs)); border-width:1.5px}
+.quest-split .habit-emblem svg{width:calc(16px*var(--hs)); height:calc(16px*var(--hs))}
+.quest-split .habit-main{grid-area:main; min-height:0}
+.quest-split .habit-name{font-size:calc(13px*var(--hs)); line-height:1.25}
+.quest-split .habit-meta{font-size:calc(10px*var(--hs)); line-height:1.35; margin-top:1px}
+.quest-split .habit .iconbtn{grid-area:edit; width:calc(26px*var(--hs)); height:calc(26px*var(--hs)); min-width:0; min-height:0; padding:3px; justify-self:center}
+.quest-split .habit .iconbtn svg{width:calc(13px*var(--hs)); height:calc(13px*var(--hs))}
+.quest-split .checkbtn{grid-area:check; width:calc(38px*var(--hs)); height:calc(38px*var(--hs)); min-height:0; border-width:2.5px}
+.quest-split .checkbtn svg{width:64%; height:64%}
+.quest-split .checkbtn>span{font-size:calc(16px*var(--hs)) !important}
 @media(min-width:620px){
   .quest-split{grid-template-columns:minmax(0,1.05fr) minmax(0,.95fr)}
   .battle-col .quest-banner{flex-direction:row; align-items:center}
@@ -184,14 +187,14 @@ main.wrap{flex:1 1 auto; min-height:0; width:100%; display:flex; flex-direction:
   .battle-col .hunter-zone{width:118px}
   .battle-actions{flex-direction:row; flex-wrap:wrap}
   .battle-actions .btn{width:auto}
-  .quest-split .habit{display:flex; padding:5px 10px}
-  .quest-split .habit-emblem{width:38px; height:38px}
-  .quest-split .habit-emblem svg{width:20px; height:20px}
-  .quest-split .habit-name{font-size:15px}
-  .quest-split .habit-meta{font-size:11.5px}
-  .quest-split .habit .iconbtn{width:auto; height:auto; min-width:44px; min-height:44px; padding:6px}
-  .quest-split .habit .iconbtn svg{width:18px; height:18px}
-  .quest-split .checkbtn{width:44px; height:44px}
+  .quest-split .habit{display:flex; padding:calc(5px*var(--hs)) 10px}
+  .quest-split .habit-emblem{width:calc(38px*var(--hs)); height:calc(38px*var(--hs))}
+  .quest-split .habit-emblem svg{width:calc(20px*var(--hs)); height:calc(20px*var(--hs))}
+  .quest-split .habit-name{font-size:calc(15px*var(--hs))}
+  .quest-split .habit-meta{font-size:calc(11.5px*var(--hs))}
+  .quest-split .habit .iconbtn{width:auto; height:auto; min-width:calc(44px*var(--hs)); min-height:calc(44px*var(--hs)); padding:6px}
+  .quest-split .habit .iconbtn svg{width:calc(18px*var(--hs)); height:calc(18px*var(--hs))}
+  .quest-split .checkbtn{width:calc(44px*var(--hs)); height:calc(44px*var(--hs))}
 }
 
 /* ---------- habits ---------- */
@@ -387,10 +390,10 @@ main.wrap{flex:1 1 auto; min-height:0; width:100%; display:flex; flex-direction:
       <button class="btn gold" id="potionBtn" type="button"></button>
       <button class="btn ghost" id="campBtn" type="button">
         <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M12 3 L22 20 H2 Z"/><path d="M12 12 L16 20 H8 Z"/></svg>
-        キャンプで休む（HP全回復）
+        キャンプで休む（全回復）
       </button>
     </div>
-    <p class="battle-note">力尽きてもキャンプで休めば復活できます。日が変わるとHPが半分回復します。</p>
+    <p class="battle-note">力尽きてもキャンプで復活できます。日が変わるとHPが半分回復。</p>
     </div>
 
     <div class="plate habits-plate">
@@ -759,8 +762,30 @@ function render(){
  $("potionBtn").disabled=S.potions<=0||S.hp>=mh;
  renderHabits(); renderShop(); renderRecords();
 }
+/* ---- habit rows: however many habits there are, the rows share the
+   list height equally and every row's inner parts (emblem, edit/check
+   buttons, fonts, padding) scale down together via --hs, so 8, 9 or
+   more habits still fit on one screen with even heights and nothing
+   spilling off the bottom. Starts from a count-based scale, then
+   measures the real rows and shrinks further if any row overflows. ---- */
+function habitBaseScale(n){ return n<=7?1:Math.max(.68,Math.pow(7/n,.85)); }
+function fitHabits(){
+ var list=$("habitList"); if(!list||!list.children.length||!list.clientHeight) return;
+ var s=habitBaseScale(S.habits.length);
+ for(var iter=0;iter<16;iter++){
+   list.style.setProperty("--hs",s.toFixed(3));
+   var over=false;
+   for(var i=0;i<list.children.length;i++){
+     var r=list.children[i];
+     if(r.scrollHeight>r.clientHeight+1||r.scrollWidth>r.clientWidth+1){ over=true; break; }
+   }
+   if(!over||s<=.55) break;
+   s=Math.max(.55,s-.04);
+ }
+}
 function renderHabits(){
  var list=$("habitList"); list.innerHTML="";
+ list.style.setProperty("--hs",habitBaseScale(S.habits.length).toFixed(3));
  S.habits.forEach(function(h){
    var isRep=!!h.repeat;
    var pushes=isRep?studyPushesToday():0;
@@ -786,6 +811,7 @@ function renderHabits(){
  });
  var doneN=S.doneToday.length;
  $("todaySummary").textContent="今日は "+doneN+" / "+S.habits.length+" 件達成。";
+ fitHabits();
 }
 function statText(it){ var p=[]; if(it.atk)p.push("攻撃+"+it.atk); if(it.def)p.push("防御+"+it.def); if(it.hp)p.push("最大HP+"+it.hp); if(it.crit)p.push("会心+"+it.crit+"%"); return p.join(" ／ ")||(it.desc||""); }
 function renderShop(){
@@ -1093,8 +1119,11 @@ Array.prototype.forEach.call(document.querySelectorAll(".navbtn"),function(b){
    Array.prototype.forEach.call(document.querySelectorAll(".tabpage"),function(x){ x.classList.remove("active"); });
    b.classList.add("active"); $("tab-"+b.getAttribute("data-tab")).classList.add("active");
    window.scrollTo({top:0,behavior:"smooth"});
+   if(b.getAttribute("data-tab")==="quest") requestAnimationFrame(fitHabits);
  };
 });
+window.addEventListener("resize",function(){ fitHabits(); });
+if(document.fonts&&document.fonts.ready) document.fonts.ready.then(function(){ fitHabits(); });
 
 save(); render();
 setLog(S.kills===0&&S.totalHabits===0 ? "狩場に到着した。今日の習慣を達成すると、ハンターがモンスターを攻撃します。最初の相手は <b>"+monDef().name+"</b>！" : "おかえり、ハンター。<br>現在の相手は <b>"+monDef().name+"</b><br>（残りHP "+curMonHp()+"）");
